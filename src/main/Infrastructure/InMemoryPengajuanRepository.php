@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Infrastructure;
+
+use App\Domain\Pengajuan;
+use App\Domain\PengajuanRepository;
+
+final class InMemoryPengajuanRepository implements PengajuanRepository
+{
+    /** @var array<string, Pengajuan> */
+    private array $data = [];
+
+    public function simpan(Pengajuan $pengajuan): void
+    {
+        $this->data[$pengajuan->id] = $pengajuan;
+    }
+
+    public function cariByMahasiswaDanBeasiswa(string $nim, string $idBeasiswa): ?Pengajuan
+    {
+        foreach ($this->data as $p) {
+            if ($p->nim === $nim && $p->idBeasiswa === $idBeasiswa) {
+                return $p;
+            }
+        }
+        return null;
+    }
+}
