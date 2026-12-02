@@ -51,3 +51,34 @@ curl -X POST http://localhost:8000/api/v1/pengajuan \
 ## Traceability
 
 FR-03 (SRS Modul Pengajuan Beasiswa) → `PengajuanService::ajukan()` → `PengajuanServiceTest`.
+
+## GET /api/v1/pengajuan/{id}
+
+Melihat status pengajuan (FR-07).
+
+| Kode | Arti | Contoh body |
+|---|---|---|
+| 200 | Pengajuan ditemukan | `{"id":"PJ...","nim":"244107060163","id_beasiswa":"BS01","status":"DIAJUKAN","tgl_ajuan":"2026-12-03","catatan":null}` |
+| 404 | ID tidak ada | `{"error":"Pengajuan tidak ditemukan"}` |
+
+## PUT /api/v1/pengajuan/{id}/verifikasi
+
+Verifikator menyetujui atau menolak pengajuan (FR-05).
+
+| Field | Tipe | Wajib | Keterangan |
+|---|---|---|---|
+| hasil | string | ya | `setuju` atau `tolak` |
+| alasan | string | jika `tolak` | Alasan penolakan |
+
+### Aturan bisnis
+
+1. Hanya pengajuan berstatus `DIAJUKAN` yang dapat diverifikasi.
+2. `setuju` mengubah status menjadi `TERVERIFIKASI`.
+3. `tolak` mengubah status menjadi `DITOLAK` dan wajib menyertakan alasan.
+
+| Kode | Arti | Contoh body |
+|---|---|---|
+| 200 | Verifikasi berhasil | `{"id":"PJ...","status":"DITOLAK","catatan":"Berkas tidak lengkap", ...}` |
+| 400 | Field hasil tidak valid | `{"error":"Field hasil harus setuju atau tolak"}` |
+| 404 | ID tidak ada | `{"error":"Pengajuan tidak ditemukan"}` |
+| 422 | Melanggar aturan bisnis | `{"error":"Alasan penolakan wajib diisi"}` |
