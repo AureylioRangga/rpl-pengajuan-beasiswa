@@ -8,6 +8,7 @@ use App\Domain\Beasiswa;
 use App\Domain\Mahasiswa;
 use App\Domain\Pengajuan;
 use App\Domain\PengajuanRepository;
+use App\Domain\PengajuanTidakDitemukanException;
 use DateTimeImmutable;
 use DomainException;
 
@@ -32,6 +33,34 @@ final class PengajuanService
         $pengajuan = new Pengajuan(uniqid('PJ'), $mhs->nim, $beasiswa->id, $sekarang);
         $this->repo->simpan($pengajuan);
 
+        return $pengajuan;
+    }
+
+    public function lihatStatus(string $id): Pengajuan
+    {
+        return $this->cari($id);
+    }
+
+    public function verifikasi(string $id, bool $setuju, string $alasan = ''): Pengajuan
+    {
+        $pengajuan = $this->cari($id);
+
+        if ($setuju) {
+            $pengajuan->setujui();
+        } else {
+            $pengajuan->tolak($alasan);
+        }
+        $this->repo->simpan($pengajuan);
+
+        return $pengajuan;
+    }
+
+    private function cari(string $id): Pengajuan
+    {
+        $pengajuan = $this->repo->cariById($id);
+        if ($pengajuan === null) {
+            throw new PengajuanTidakDitemukanException('Pengajuan tidak ditemukan');
+        }
         return $pengajuan;
     }
 }
