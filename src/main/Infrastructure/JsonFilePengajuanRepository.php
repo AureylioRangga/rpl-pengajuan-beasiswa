@@ -24,6 +24,7 @@ final class JsonFilePengajuanRepository implements PengajuanRepository
             'id_beasiswa' => $pengajuan->idBeasiswa,
             'tgl_ajuan' => $pengajuan->tglAjuan->format('Y-m-d'),
             'status' => $pengajuan->status->value,
+            'catatan' => $pengajuan->catatan,
         ];
 
         if (!is_dir(dirname($this->path))) {
@@ -32,23 +33,36 @@ final class JsonFilePengajuanRepository implements PengajuanRepository
         file_put_contents($this->path, json_encode($data, JSON_PRETTY_PRINT), LOCK_EX);
     }
 
+    public function cariById(string $id): ?Pengajuan
+    {
+        $baris = $this->baca()[$id] ?? null;
+        return $baris === null ? null : $this->ubah($baris);
+    }
+
     public function cariByMahasiswaDanBeasiswa(string $nim, string $idBeasiswa): ?Pengajuan
     {
         foreach ($this->baca() as $r) {
             if ($r['nim'] === $nim && $r['id_beasiswa'] === $idBeasiswa) {
-                return new Pengajuan(
-                    $r['id'],
-                    $r['nim'],
-                    $r['id_beasiswa'],
-                    new DateTimeImmutable($r['tgl_ajuan']),
-                    StatusPengajuan::from($r['status'])
-                );
+                return $this->ubah($r);
             }
         }
         return null;
     }
 
-    /** @return array<string, array<string, string>> */
+    /** @param array<string, mixed> $r */
+    private function ubah(array $r): Pengajuan
+    {
+        return new Pengajuan(
+            $r['id'],
+            $r['nim'],
+            $r['id_beasiswa'],
+            new DateTimeImmutable($r['tgl_ajuan']),
+            StatusPengajuan::from($r['status']),
+            $r['catatan'] ?? null
+        );
+    }
+
+    /** @return array<string, array<string, mixed>> */
     private function baca(): array
     {
         if (!is_file($this->path)) {
