@@ -1,1 +1,0 @@
-{"version":2,"defects":[],"times":{"Tests\\PengajuanServiceTest::testAjukanValid":0.006,"Tests\\PengajuanServiceTest::testIpkDiBawahSyaratDitolak":0.002,"Tests\\PengajuanServiceTest::testPengajuanGandaDitolak":0,"Tests\\PengajuanServiceTest::testPeriodeTutupDitolak":0}}
