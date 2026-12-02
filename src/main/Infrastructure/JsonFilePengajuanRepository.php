@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Infrastructure;
+
+use App\Domain\Pengajuan;
+use App\Domain\PengajuanRepository;
+use App\Domain\StatusPengajuan;
+use DateTimeImmutable;
+
+final class JsonFilePengajuanRepository implements PengajuanRepository
+{
+    public function __construct(private string $path)
+    {
+    }
+
+    public function simpan(Pengajuan $pengajuan): void
+    {
+        $data = $this->baca();
+        $data[$pengajuan->id] = [
+            'id' => $pengajuan->id,
+            'nim' => $pengajuan->nim,
+            'id_beasiswa' => $pengajuan->idBeasiswa,
+            'tgl_ajuan' => $pengajuan->tglAjuan->format('Y-m-d'),
+            'status' => $pengajuan->status->value,
+        ];
+
+        if (!is_dir(dirname($this->path))) {
+            mkdir(dirname($this->path), 0777, true);
+        }
+        file_put_contents($this->path, json_encode($data, JSON_PRETTY_PRINT), LOCK_EX);
+    }
+
+    public function cariByMahasiswaDanBeasiswa(string $nim, string $idBeasiswa): ?Pengajuan
+    {
+        foreach ($this->baca() as $r) {
+            if ($r['nim'] === $nim && $r['id_beasiswa'] === $idBeasiswa) {
+                return new Pengajuan(
+                    $r['id'],
+                    $r['nim'],
+                    $r['id_beasiswa'],
+                    new DateTimeImmutable($r['tgl_ajuan']),
+                    StatusPengajuan::from($r['status'])
+                );
+            }
+        }
+        return null;
+    }
+
+    /** @return array<string, array<string, string>> */
+    private function baca(): array
+    {
+        if (!is_file($this->path)) {
+            return [];
+        }
+        $data = json_decode((string) file_get_contents($this->path), true);
+        return is_array($data) ? $data : [];
+    }
+}
