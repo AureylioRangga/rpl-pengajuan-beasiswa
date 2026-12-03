@@ -6,6 +6,7 @@ use App\Domain\Beasiswa;
 use App\Domain\Mahasiswa;
 use App\Domain\Pengajuan;
 use App\Domain\PengajuanTidakDitemukanException;
+use App\Domain\StatusPengajuan;
 use App\Infrastructure\JsonFilePengajuanRepository;
 use App\Service\PengajuanService;
 
@@ -77,6 +78,18 @@ try {
 
         $p = $service->ajukan(new Mahasiswa($nim, $nama, (float) $ipk), $katalog[$idBeasiswa], new DateTimeImmutable('now'));
         kirim(201, tampil($p));
+    }
+
+        if ($metode === 'GET' && $path === '/api/v1/pengajuan') {
+        $filter = null;
+        if (isset($_GET['status']) && $_GET['status'] !== '') {
+            $filter = StatusPengajuan::tryFrom(strtoupper((string) $_GET['status']));
+            if ($filter === null) {
+                kirim(400, ['error' => 'Status tidak valid']);
+            }
+        }
+        $daftar = array_map('tampil', $service->daftar($filter));
+        kirim(200, ['jumlah' => count($daftar), 'data' => $daftar]);
     }
 
     if ($metode === 'GET' && preg_match('#^/api/v1/pengajuan/([A-Za-z0-9]+)$#', $path, $m)) {
