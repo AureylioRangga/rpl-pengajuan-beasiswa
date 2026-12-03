@@ -19,7 +19,7 @@ final class AuthService
         '244107060999' => [
             'nama' => 'Dewi Lestari',
             'peran' => 'mahasiswa',
-            'ipk' => 2.5,
+            'ipk' => 3.70,
             'sandi' => 'mahasiswa123',
         ],
         'verifikator01' => [
@@ -28,6 +28,7 @@ final class AuthService
             'ipk' => 0.0,
             'sandi' => 'verifikator123',
         ],
+
     ];
 
     public function masuk(string $nim, string $sandi): Akun
