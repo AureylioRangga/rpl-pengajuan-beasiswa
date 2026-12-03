@@ -3,289 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pengajuan Beasiswa</title>
+<title>Beasiswa Prima</title>
 <style>
-  :root {
-    --utama: #1e3a8a; --utama-gelap: #1e40af; --muda: #dbeafe;
-    --hijau: #166534; --hijau-muda: #dcfce7;
-    --merah: #991b1b; --merah-muda: #fee2e2;
-    --abu: #64748b; --garis: #e2e8f0; --latar: #f1f5f9;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--latar); color: #0f172a; }
-  header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 32px 20px; text-align: center; }
-  header h1 { margin: 0 0 6px; font-size: 26px; }
-  header p { margin: 0; color: #bfdbfe; font-size: 14px; }
-  main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
-  h2 { margin: 0 0 14px; font-size: 17px; color: var(--utama); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px; }
-  .card { background: #fff; border-radius: 14px; padding: 20px; border: 1px solid var(--garis); box-shadow: 0 1px 3px rgba(15, 23, 42, .05); }
-  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--muda); color: var(--utama); margin-bottom: 8px; }
-  label { display: block; font-size: 13px; color: var(--abu); margin: 12px 0 4px; }
-  input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #fff; }
-  input:focus, select:focus { outline: 2px solid #93c5fd; border-color: var(--utama); }
-  button { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: var(--utama); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
-  button:hover { background: var(--utama-gelap); }
-  .info { font-size: 13px; color: var(--abu); margin-top: 6px; min-height: 18px; }
-  .beasiswa { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .bs { background: #fff; border: 1px solid var(--garis); border-left: 4px solid var(--utama); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
-  .bs.tutup { border-left-color: #94a3b8; opacity: .75; }
-  .bs strong { display: block; margin-bottom: 2px; }
-  .bs span { color: var(--abu); font-size: 13px; }
-  #hasil { display: none; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-  #hasil.ok { display: block; background: var(--hijau-muda); color: var(--hijau); }
-  #hasil.gagal { display: block; background: var(--merah-muda); color: var(--merah); }
-  #hasil strong { display: block; font-size: 15px; margin-bottom: 4px; }
-  pre { margin: 10px 0 0; padding: 10px; background: #0f172a; color: #e2e8f0; border-radius: 8px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; }
-  .kosong { font-size: 14px; color: var(--abu); margin: 0; }
-  .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--garis); font-size: 14px; }
-  .item small { color: var(--abu); display: block; }
-  .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-  .b-biru { background: var(--muda); color: var(--utama); }
-  .b-hijau { background: var(--hijau-muda); color: var(--hijau); }
-  .b-merah { background: var(--merah-muda); color: var(--merah); }
-  footer { text-align: center; font-size: 12px; color: var(--abu); padding: 8px 0 28px; }
+:root{--bg:#0a0f1e;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--tx:#eef1f8;--mu:#9aa5bd;--gold:#e4c06a;--gold2:#b8902f;--ok:#3ddc97;--bad:#ff6b7a;--info:#7db4ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:radial-gradient(1100px 600px at 85% -10%,#1d2a5a 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3a2a0e 0,transparent 55%),var(--bg)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+.hidden{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
+.mu{color:var(--mu)}.small{font-size:13px}.warn{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(10px)}
+.hero{min-height:100vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.hero h1{font-size:46px;line-height:1.12;margin:10px 0 14px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase}
+label{display:block;font-size:13px;color:var(--mu);margin:14px 0 5px}
+.inp{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--tx);font:inherit}
+.inp:focus{outline:2px solid var(--gold2);border-color:transparent}
+.btn{border:1px solid var(--line);background:transparent;color:var(--tx);padding:9px 16px;border-radius:10px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405;border:0;font-weight:600}
+.full{width:100%;margin-top:18px;padding:12px}
+.s{border-color:var(--ok);color:var(--ok)}.t{border-color:var(--bad);color:var(--bad)}
+.err{color:var(--bad);min-height:20px;font-size:13px;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 24px}
+.brand{font:600 22px Georgia,serif;color:var(--gold);letter-spacing:.5px}
+.who{display:flex;align-items:center;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:26px}
+.stats b{display:block;font:600 32px Georgia,serif;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:28px}
+.bs h3{margin:10px 0 6px;font-size:19px}.bs p{margin:2px 0}.bs .btn{margin-top:14px;width:100%}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.b-ok{color:var(--ok);border-color:var(--ok)}.b-bad{color:var(--bad);border-color:var(--bad)}.b-info{color:var(--info);border-color:var(--info)}.b-mute{color:var(--mu)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;gap:12px;flex-wrap:wrap}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}.grow{flex:1;min-width:200px}
+.act{display:flex;gap:8px;flex-wrap:wrap;width:100%}.act .inp{flex:1;min-width:160px}
+.toast{position:fixed;right:20px;bottom:20px;padding:13px 20px;border-radius:12px;background:#10172c;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:340px}
+.toast.ok{border-color:var(--ok)}.toast.bad{border-color:var(--bad)}
 </style>
 </head>
 <body>
-<header>
-  <h1>Pengajuan Beasiswa</h1>
-  <p>RPL Pertemuan 14 · FR-03 Ajukan · FR-07 Status dan riwayat · FR-05 Verifikasi</p>
-</header>
+<div id="login" class="wrap hero hidden">
+  <section>
+    <div class="eyebrow">Layanan Akademik · Polinema</div>
+    <h1>Beasiswa untuk langkah besar berikutnya.</h1>
+    <p class="mu">Masuk, pilih program yang sesuai, dan pantau status pengajuanmu dalam satu tempat.</p>
+  </section>
+  <form id="fLogin" class="card">
+    <h2>Selamat datang</h2>
+    <p class="mu small">FR-01 · Masuk ke akun Anda</p>
+    <label for="nim">NIM / ID pengguna</label>
+    <input id="nim" class="inp" autocomplete="username" required>
+    <label for="sandi">Kata sandi</label>
+    <input id="sandi" class="inp" type="password" autocomplete="current-password" required>
+    <div class="err" id="errLogin"></div>
+    <button class="btn gold full" type="submit">Masuk</button>
+    <label>Akun demo (klik untuk mengisi)</label>
+    <div class="chips">
+      <button type="button" class="btn small" data-nim="244107060163" data-sandi="mahasiswa123">Mahasiswa (IPK 3.65)</button>
+      <button type="button" class="btn small" data-nim="244107060999" data-sandi="mahasiswa123">Mahasiswa (IPK 2.50)</button>
+      <button type="button" class="btn small" data-nim="verifikator01" data-sandi="verifikator123">Verifikator</button>
+    </div>
+  </form>
+</div>
 
-<main>
-  <div class="beasiswa">
-    <div class="bs"><strong>BS01 · Beasiswa Prestasi</strong><span>IPK min 3.00 · 1-31 Des 2026</span></div>
-    <div class="bs"><strong>BS02 · Beasiswa Unggulan</strong><span>IPK min 3.50 · 1-31 Des 2026</span></div>
-    <div class="bs tutup"><strong>BS03 · Bantuan Studi</strong><span>IPK min 2.75 · tutup 30 Nov 2026</span></div>
+<div id="app" class="wrap hidden">
+  <div class="top">
+    <div class="brand">Beasiswa Prima</div>
+    <div class="who"><div><strong id="uNama"></strong><div class="small mu" id="uPeran"></div></div><button class="btn" id="btnKeluar">Keluar</button></div>
   </div>
-
-  <div class="grid">
-    <section class="card">
-      <span class="tag">FR-03 · Mahasiswa</span>
-      <h2>Ajukan beasiswa</h2>
-      <form id="formAjukan">
-        <label for="nim">NIM</label>
-        <input id="nim" value="244107060163" required>
-        <label for="nama">Nama</label>
-        <input id="nama" value="Aureylio Rangga" required>
-        <label for="ipk">IPK</label>
-        <input id="ipk" type="number" step="0.01" min="0" max="4" value="3.5" required>
-        <label for="bs">Beasiswa</label>
-        <select id="bs">
-          <option value="BS01">BS01 · Beasiswa Prestasi</option>
-          <option value="BS02">BS02 · Beasiswa Unggulan</option>
-          <option value="BS03">BS03 · Bantuan Studi</option>
-        </select>
-        <button type="submit">Ajukan beasiswa</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <span class="tag">FR-07 · Mahasiswa</span>
-      <h2>Cek status pengajuan</h2>
-      <form id="formStatus">
-        <label for="idStatus">ID pengajuan</label>
-        <input id="idStatus" placeholder="contoh: PJ6b10932f8cbbd" required>
-        <div class="info">ID terisi otomatis setelah pengajuan berhasil.</div>
-        <button type="submit">Lihat status</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <span class="tag">FR-05 · Verifikator</span>
-      <h2>Verifikasi pengajuan</h2>
-      <form id="formVerif">
-        <label for="idVerif">ID pengajuan</label>
-        <input id="idVerif" placeholder="contoh: PJ6b10932f8cbbd" required>
-        <label for="hasilVerif">Keputusan</label>
-        <select id="hasilVerif">
-          <option value="setuju">Setujui</option>
-          <option value="tolak">Tolak</option>
-        </select>
-        <div id="boxAlasan" style="display:none">
-          <label for="alasan">Alasan penolakan</label>
-          <input id="alasan" placeholder="contoh: Berkas tidak lengkap">
-        </div>
-        <button type="submit">Kirim keputusan</button>
-      </form>
-    </section>
-  </div>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Respons terakhir</h2>
-      <div id="hasil"></div>
-      <p class="kosong" id="hasilKosong">Belum ada permintaan. Coba salah satu panel di atas.</p>
-    </section>
-        <section class="card">
-      <h2>Riwayat pengajuan</h2>
-      <label for="filter">Filter status</label>
-      <select id="filter">
-        <option value="">Semua</option>
-        <option value="DIAJUKAN">DIAJUKAN</option>
-        <option value="TERVERIFIKASI">TERVERIFIKASI</option>
-        <option value="DITOLAK">DITOLAK</option>
-      </select>
-      <div id="riwayat" style="margin-top:12px"><p class="kosong">Memuat...</p></div>
-    </section>
-  </div>
-</main>
-
-<footer>Data tersimpan di server (var/pengajuan.json). Daftar sesi ini hanya mencatat yang diproses lewat halaman ini.</footer>
+  <div class="stats" id="stats"></div>
+  <section id="secBs">
+    <div class="sec"><h2>Program beasiswa</h2><span class="mu small">FR-02 · FR-03 Ajukan langsung dari kartu</span></div>
+    <div class="grid" id="gridBs"></div>
+  </section>
+  <section class="card">
+    <div class="sec"><h2 id="jRiwayat">Riwayat pengajuan</h2>
+      <select id="flt" class="inp" style="width:auto"><option value="">Semua status</option><option>DIAJUKAN</option><option>TERVERIFIKASI</option><option>DITOLAK</option></select>
+    </div>
+    <div id="riwayat"></div>
+  </section>
+</div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
-const $ = (id) => document.getElementById(id);
-const KELAS = { DIAJUKAN: 'b-biru', TERVERIFIKASI: 'b-hijau', DITOLAK: 'b-merah' };
-const riwayat = new Map();
-
-function buatBadge(status) {
-  const s = document.createElement('span');
-  s.className = 'badge ' + (KELAS[status] || 'b-biru');
-  s.textContent = status;
-  return s;
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const ST={DIAJUKAN:'b-info',TERVERIFIKASI:'b-ok',DITOLAK:'b-bad'};
+let user=null,katalog=[],data=[],tt;
+async function api(m,u,b){
+  try{
+    const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+    const t=await r.text();
+    try{return{ok:r.ok,status:r.status,data:JSON.parse(t)}}catch(e){return{ok:false,status:r.status,data:{error:'Server membalas bukan JSON'}}}
+  }catch(e){return{ok:false,status:0,data:{error:'Server tidak terhubung'}}}
 }
-
-async function panggil(metode, url, body) {
-  const opsi = { method: metode, headers: { 'Content-Type': 'application/json' } };
-  if (body) opsi.body = JSON.stringify(body);
-  try {
-    const res = await fetch(url, opsi);
-    return { res: res, data: await res.json() };
-  } catch (e) {
-    return null;
-  }
+function toast(m,ok){const t=$('toast');t.textContent=m;t.className='toast '+(ok?'ok':'bad');clearTimeout(tt);tt=setTimeout(()=>t.className='toast hidden',3500)}
+function layar(v){$('login').classList.toggle('hidden',v!=='login');$('app').classList.toggle('hidden',v!=='app')}
+async function mulai(){const r=await api('GET','/api/v1/saya');if(r.ok){user=r.data;await muat();layar('app')}else layar('login')}
+async function muat(){
+  const[b,p]=await Promise.all([api('GET','/api/v1/beasiswa'),api('GET','/api/v1/pengajuan')]);
+  if(p.status===401){layar('login');return}
+  katalog=b.ok?b.data.data:[];data=p.ok?p.data.data:[];gambar();
 }
-
-function tampilHasil(hasil) {
-  const h = $('hasil');
-  h.textContent = '';
-  $('hasilKosong').style.display = 'none';
-  if (!hasil) {
-    h.className = 'gagal';
-    const t = document.createElement('strong');
-    t.textContent = 'Server tidak terhubung';
-    const p = document.createElement('span');
-    p.textContent = 'Pastikan php -S localhost:8000 sedang berjalan.';
-    h.append(t, p);
-    return;
-  }
-  const ok = hasil.res.ok;
-  h.className = ok ? 'ok' : 'gagal';
-  const judul = document.createElement('strong');
-  judul.textContent = hasil.res.status + ' ' + hasil.res.statusText;
-  const pesan = document.createElement('span');
-  pesan.textContent = ok ? 'Permintaan berhasil.' : (hasil.data.error || 'Permintaan ditolak.');
-  const pre = document.createElement('pre');
-  pre.textContent = JSON.stringify(hasil.data, null, 2);
-  h.append(judul, pesan, pre);
-}
-
-function gambarRiwayat() {
-  const box = $('riwayat');
-  box.textContent = '';
-  if (riwayat.size === 0) {
-    const p = document.createElement('p');
-    p.className = 'kosong';
-    p.textContent = 'Belum ada pengajuan berhasil.';
-    box.appendChild(p);
-    return;
-  }
-  Array.from(riwayat.values()).reverse().forEach((d) => {
-    const row = document.createElement('div');
-    row.className = 'item';
-    const kiri = document.createElement('div');
-    const atas = document.createElement('span');
-    atas.textContent = d.nim + ' · ' + d.id_beasiswa;
-    const kecil = document.createElement('small');
-    kecil.textContent = d.id + (d.catatan ? ' · ' + d.catatan : '');
-    kiri.append(atas, kecil);
-    row.append(kiri, buatBadge(d.status));
-    box.appendChild(row);
+function gambar(){
+  const mhs=user.peran==='mahasiswa';
+  $('uNama').textContent=user.nama;$('uPeran').textContent=mhs?'Mahasiswa · '+user.nim:'Verifikator';
+  $('secBs').classList.toggle('hidden',!mhs);
+  $('jRiwayat').textContent=mhs?'Riwayat pengajuan saya':'Antrian dan riwayat verifikasi';
+  const h=c=>data.filter(d=>d.status===c).length;
+  const s=$('stats');s.textContent='';
+  [['Total pengajuan',data.length],['Diajukan',h('DIAJUKAN')],['Terverifikasi',h('TERVERIFIKASI')],['Ditolak',h('DITOLAK')]].forEach(x=>{const c=el('div','card');c.append(el('b','',String(x[1])),el('span','mu small',x[0]));s.append(c)});
+  const g=$('gridBs');g.textContent='';
+  katalog.forEach(b=>{
+    const c=el('div','card bs');
+    c.append(el('span','tag '+(b.aktif?'b-ok':'b-mute'),b.aktif?'Dibuka':'Ditutup'),el('h3','',b.nama),el('p','mu','IPK minimal '+b.min_ipk.toFixed(2)),el('p','mu small','Periode '+b.tgl_buka+' s.d. '+b.tgl_tutup));
+    const t=el('button','btn gold','Ajukan beasiswa');t.onclick=()=>ajukan(b.id);c.append(t);g.append(c);
   });
+  daftar();
 }
-
-function catat(hasil, isiForm) {
-  if (hasil && hasil.res && hasil.res.ok) {
-    if (isiForm && hasil.data.id) {
-      $('idStatus').value = hasil.data.id;
-      $('idVerif').value = hasil.data.id;
+function daftar(){
+  const f=$('flt').value,box=$('riwayat');box.textContent='';
+  const l=data.filter(d=>!f||d.status===f).slice().reverse();
+  if(!l.length){box.append(el('p','mu','Belum ada pengajuan.'));return}
+  l.forEach(d=>{
+    const r=el('div','row'),i=el('div','grow');
+    i.append(el('strong','',d.nama_beasiswa),el('div','mu small',d.nim+' · '+d.id+' · '+d.tgl_ajuan));
+    if(d.catatan)i.append(el('div','small warn','Catatan: '+d.catatan));
+    r.append(i,el('span','tag '+(ST[d.status]||'b-info'),d.status));
+    if(user.peran==='verifikator'&&d.status==='DIAJUKAN'){
+      const a=el('input','inp');a.placeholder='Alasan (wajib jika ditolak)';
+      const s=el('button','btn s','Setujui');s.onclick=()=>putus(d.id,'setuju','');
+      const t=el('button','btn t','Tolak');t.onclick=()=>putus(d.id,'tolak',a.value.trim());
+      const w=el('div','act');w.append(a,s,t);r.append(w);
     }
-    muatRiwayat();
-  }
-}
-
-async function muatRiwayat() {
-  const f = $('filter').value;
-  const hasil = await panggil('GET', '/api/v1/pengajuan' + (f ? '?status=' + f : ''));
-  const box = $('riwayat');
-  box.textContent = '';
-  const pesan = (teks) => {
-    const p = document.createElement('p');
-    p.className = 'kosong';
-    p.textContent = teks;
-    box.appendChild(p);
-  };
-  if (!hasil || !hasil.res || !hasil.res.ok) {
-    pesan('Riwayat gagal dimuat.');
-    return;
-  }
-  if (hasil.data.data.length === 0) {
-    pesan('Belum ada pengajuan.');
-    return;
-  }
-  hasil.data.data.slice().reverse().forEach((d) => {
-    const row = document.createElement('div');
-    row.className = 'item';
-    const kiri = document.createElement('div');
-    const atas = document.createElement('span');
-    atas.textContent = d.nim + ' · ' + d.id_beasiswa;
-    const kecil = document.createElement('small');
-    kecil.textContent = d.id + (d.catatan ? ' · ' + d.catatan : '');
-    kiri.append(atas, kecil);
-    row.append(kiri, buatBadge(d.status));
-    box.appendChild(row);
+    box.append(r);
   });
 }
-
-$('hasilVerif').addEventListener('change', () => {
-  $('boxAlasan').style.display = $('hasilVerif').value === 'tolak' ? 'block' : 'none';
-});
-
-$('formAjukan').addEventListener('submit', async (e) => {
+async function ajukan(id){
+  const r=await api('POST','/api/v1/pengajuan',{id_beasiswa:id});
+  if(r.status===401){layar('login');return}
+  toast(r.ok?'Pengajuan berhasil: '+r.data.id:r.data.error,r.ok);if(r.ok)await muat();
+}
+async function putus(id,hasil,alasan){
+  const r=await api('PUT','/api/v1/pengajuan/'+id+'/verifikasi',{hasil:hasil,alasan:alasan});
+  toast(r.ok?'Status menjadi '+r.data.status:r.data.error,r.ok);if(r.ok)await muat();
+}
+$('fLogin').onsubmit=async e=>{
   e.preventDefault();
-  const hasil = await panggil('POST', '/api/v1/pengajuan', {
-    nim: $('nim').value.trim(),
-    nama: $('nama').value.trim(),
-    ipk: parseFloat($('ipk').value),
-    id_beasiswa: $('bs').value
-  });
-  tampilHasil(hasil);
-  catat(hasil, true);
-});
-
-$('formStatus').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const id = encodeURIComponent($('idStatus').value.trim());
-  const hasil = await panggil('GET', '/api/v1/pengajuan/' + id);
-  tampilHasil(hasil);
-  catat(hasil, false);
-});
-
-$('formVerif').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const id = encodeURIComponent($('idVerif').value.trim());
-  const hasil = await panggil('PUT', '/api/v1/pengajuan/' + id + '/verifikasi', {
-    hasil: $('hasilVerif').value,
-    alasan: $('alasan').value.trim()
-  });
-  tampilHasil(hasil);
-  catat(hasil, false);
-});
-
-$('filter').addEventListener('change', muatRiwayat);
-muatRiwayat();
-
+  const r=await api('POST','/api/v1/login',{nim:$('nim').value.trim(),sandi:$('sandi').value});
+  if(!r.ok){$('errLogin').textContent=r.data.error||'Gagal masuk';return}
+  $('errLogin').textContent='';$('sandi').value='';user=r.data;await muat();layar('app');toast('Selamat datang, '+user.nama,true);
+};
+$('btnKeluar').onclick=async()=>{await api('POST','/api/v1/logout');user=null;layar('login');toast('Anda sudah keluar',true)};
+$('flt').onchange=daftar;
+document.querySelectorAll('[data-nim]').forEach(b=>b.onclick=()=>{$('nim').value=b.dataset.nim;$('sandi').value=b.dataset.sandi});
+mulai();
 </script>
 </body>
 </html>
