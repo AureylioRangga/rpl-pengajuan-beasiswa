@@ -39,6 +39,15 @@ Aturan bisnis:
 | 400 | Input tidak valid | `{"error":"Beasiswa tidak ditemukan"}` |
 | 422 | Melanggar aturan bisnis | `{"error":"IPK tidak memenuhi syarat"}` |
 
+## GET /api/v1/pengajuan
+
+Melihat riwayat semua pengajuan (FR-07). Filter opsional: `?status=DIAJUKAN`, `TERVERIFIKASI`, atau `DITOLAK`.
+
+| Kode | Arti | Contoh body |
+|---|---|---|
+| 200 | Daftar pengajuan | `{"jumlah":1,"data":[{"id":"PJ...","status":"DITOLAK", ...}]}` |
+| 400 | Status tidak valid | `{"error":"Status tidak valid"}` |
+
 ## GET /api/v1/pengajuan/{id}
 
 Melihat status pengajuan (FR-07).
