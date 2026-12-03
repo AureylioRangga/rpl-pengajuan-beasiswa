@@ -2,103 +2,94 @@
 
 Base URL: `http://localhost:8000`
 
-Menjalankan server: `php -S localhost:8000 -t public public/index.php`
+Autentikasi memakai cookie sesi dari `POST /api/v1/login`. Semua body berformat JSON, kecuali unggah berkas (`multipart/form-data`).
 
-## Daftar beasiswa
+## Siklus status
 
-| ID | Nama | IPK minimal | Periode |
-|---|---|---|---|
-| BS01 | Beasiswa Prestasi | 3.00 | 1 - 31 Des 2026 |
-| BS02 | Beasiswa Unggulan | 3.50 | 1 - 31 Des 2026 |
-| BS03 | Bantuan Studi | 2.75 | 1 - 30 Nov 2026 (tutup) |
+`DRAFT` → `DIAJUKAN` → `TERVERIFIKASI` atau `DITOLAK`
 
-## Siklus status pengajuan
+## Kode balasan umum
 
-`DIAJUKAN` → `TERVERIFIKASI` atau `DITOLAK`
+| Kode | Arti |
+|---|---|
+| 400 | Input tidak dikenal (beasiswa, status, jenis berkas, hasil verifikasi) |
+| 401 | Belum login atau kredensial salah |
+| 403 | Peran atau kepemilikan tidak sesuai |
+| 404 | Endpoint atau pengajuan tidak ditemukan |
+| 422 | Melanggar aturan bisnis atau validasi |
+
+Bentuk galat: `{"error":"pesan"}`
+
+## Endpoint
+
+| Metode | Path | Peran | Sukses | Keterangan |
+|---|---|---|---|---|
+| POST | `/api/v1/login` | semua | 200 | `{"nim","sandi"}` |
+| POST | `/api/v1/daftar` | semua | 201 | `{"nim","nama","ipk","sandi"}` (FR-01) |
+| PUT | `/api/v1/saya` | mahasiswa | 200 | Ubah `{"nama","ipk"}` |
+| POST | `/api/v1/logout` | semua | 200 | Mengakhiri sesi |
+| GET | `/api/v1/saya` | login | 200 | Profil pengguna |
+| GET | `/api/v1/beasiswa` | semua | 200 | Daftar program dan periode (FR-02) |
+| GET | `/api/v1/jenis-berkas` | semua | 200 | Jenis berkas dan batas ukuran |
+| POST | `/api/v1/pengajuan` | mahasiswa | 201 | Simpan formulir sebagai draf (FR-03) |
+| GET | `/api/v1/pengajuan?status=` | login | 200 | Riwayat (FR-07) |
+| GET | `/api/v1/pengajuan/{id}` | pemilik, verifikator | 200 | Detail (FR-07) |
+| POST | `/api/v1/pengajuan/{id}/berkas` | pemilik | 201 | Unggah berkas (FR-04) |
+| GET | `/api/v1/pengajuan/{id}/berkas/{jenis}` | pemilik, verifikator | 200 | Lihat berkas |
+| DELETE | `/api/v1/pengajuan/{id}/berkas/{jenis}` | pemilik | 200 | Hapus berkas |
+| POST | `/api/v1/pengajuan/{id}/kirim` | pemilik | 200 | Kirim pengajuan |
+| DELETE | `/api/v1/pengajuan/{id}` | verifikator | 200 | Hapus pengajuan dan berkasnya (bukan draf) |
+| PUT | `/api/v1/pengajuan/{id}/verifikasi` | verifikator | 200 | Setujui atau tolak (FR-05) |
+
+Mahasiswa hanya melihat miliknya. Verifikator tidak dapat melihat draf.
 
 ## POST /api/v1/pengajuan
 
-Mengajukan beasiswa (FR-03). Status awal: `DIAJUKAN`.
+| Field | Aturan |
+|---|---|
+| id_beasiswa | `BS01`, `BS02`, atau `BS03` |
+| nama, ipk | Opsional, memperbarui profil. IPK 0 sampai 4 |
+| email | Format email valid |
+| no_hp | Diawali `08` atau `+628` |
+| semester | 1 sampai 8 |
+| penghasilan_ortu | Bilangan bulat, minimal 0 |
+| tanggungan | 0 sampai 20 |
+| alasan | 30 sampai 1000 karakter |
 
-| Field | Tipe | Wajib | Keterangan |
-|---|---|---|---|
-| nim | string | ya | NIM mahasiswa |
-| nama | string | ya | Nama mahasiswa |
-| ipk | number | ya | 0 sampai 4 |
-| id_beasiswa | string | ya | `BS01`, `BS02`, atau `BS03` |
+Periode harus aktif, IPK harus memenuhi syarat, dan satu mahasiswa hanya punya satu pengajuan per beasiswa. Memanggil ulang saat masih draf akan memperbarui formulir.
 
-Aturan bisnis:
+## Unggah berkas
 
-1. Periode beasiswa harus sedang aktif.
-2. IPK harus memenuhi IPK minimal beasiswa.
-3. Satu mahasiswa tidak boleh mengajukan beasiswa yang sama dua kali.
+| Field | Aturan |
+|---|---|
+| jenis | `KTM`, `TRANSKRIP`, `KK` (wajib), `SERTIFIKAT` (opsional) |
+| file | PDF, JPG, atau PNG, maksimal 2 MB, isi harus sesuai ekstensi |
 
-| Kode | Arti | Contoh body |
-|---|---|---|
-| 201 | Pengajuan tersimpan | `{"id":"PJ...","nim":"244107060163","id_beasiswa":"BS01","status":"DIAJUKAN","tgl_ajuan":"2026-12-03","catatan":null}` |
-| 400 | Input tidak valid | `{"error":"Beasiswa tidak ditemukan"}` |
-| 422 | Melanggar aturan bisnis | `{"error":"IPK tidak memenuhi syarat"}` |
+Berkas hanya dapat diubah selama status `DRAFT`.
 
-## GET /api/v1/pengajuan
+## Verifikasi
 
-Melihat riwayat semua pengajuan (FR-07). Filter opsional: `?status=DIAJUKAN`, `TERVERIFIKASI`, atau `DITOLAK`.
+Body: `{"hasil":"setuju"}` atau `{"hasil":"tolak","alasan":"Berkas buram"}`. Alasan wajib saat menolak. Hanya status `DIAJUKAN` yang dapat diverifikasi.
 
-| Kode | Arti | Contoh body |
-|---|---|---|
-| 200 | Daftar pengajuan | `{"jumlah":1,"data":[{"id":"PJ...","status":"DITOLAK", ...}]}` |
-| 400 | Status tidak valid | `{"error":"Status tidak valid"}` |
-
-## GET /api/v1/pengajuan/{id}
-
-Melihat status pengajuan (FR-07).
-
-| Kode | Arti | Contoh body |
-|---|---|---|
-| 200 | Pengajuan ditemukan | `{"id":"PJ...","status":"DIAJUKAN","catatan":null, ...}` |
-| 404 | ID tidak ada | `{"error":"Pengajuan tidak ditemukan"}` |
-
-## PUT /api/v1/pengajuan/{id}/verifikasi
-
-Verifikator menyetujui atau menolak pengajuan (FR-05).
-
-| Field | Tipe | Wajib | Keterangan |
-|---|---|---|---|
-| hasil | string | ya | `setuju` atau `tolak` |
-| alasan | string | jika `tolak` | Alasan penolakan |
-
-Aturan bisnis:
-
-1. Hanya pengajuan berstatus `DIAJUKAN` yang dapat diverifikasi.
-2. `setuju` mengubah status menjadi `TERVERIFIKASI`.
-3. `tolak` mengubah status menjadi `DITOLAK` dan wajib menyertakan alasan.
-
-| Kode | Arti | Contoh body |
-|---|---|---|
-| 200 | Verifikasi berhasil | `{"id":"PJ...","status":"DITOLAK","catatan":"Berkas tidak lengkap", ...}` |
-| 400 | Field hasil tidak valid | `{"error":"Field hasil harus setuju atau tolak"}` |
-| 404 | ID tidak ada | `{"error":"Pengajuan tidak ditemukan"}` |
-| 422 | Melanggar aturan bisnis | `{"error":"Alasan penolakan wajib diisi"}` |
-
-Semua endpoint lain membalas `404` dengan `{"error":"Endpoint tidak ditemukan"}`.
-
-## Contoh pemakaian
+## Contoh
 
 ```bash
-curl -X POST http://localhost:8000/api/v1/pengajuan \
-  -H "Content-Type: application/json" \
-  -d '{"nim":"244107060163","nama":"Rey","ipk":3.5,"id_beasiswa":"BS01"}'
+curl -c cookie.txt -H "Content-Type: application/json" \
+  -d '{"nim":"244107060163","sandi":"mahasiswa123"}' http://localhost:8000/api/v1/login
 
-curl http://localhost:8000/api/v1/pengajuan/PJxxxxxxxx
+curl -b cookie.txt -H "Content-Type: application/json" \
+  -d '{"id_beasiswa":"BS01","email":"a@b.com","no_hp":"081234567890","semester":5,"penghasilan_ortu":3000000,"tanggungan":2,"alasan":"Saya membutuhkan beasiswa untuk biaya kuliah."}' \
+  http://localhost:8000/api/v1/pengajuan
 
-curl -X PUT http://localhost:8000/api/v1/pengajuan/PJxxxxxxxx/verifikasi \
-  -H "Content-Type: application/json" \
-  -d '{"hasil":"tolak","alasan":"Berkas tidak lengkap"}'
+curl -b cookie.txt -F jenis=KTM -F file=@ktm.pdf http://localhost:8000/api/v1/pengajuan/PJxxxx/berkas
 ```
 
 ## Keterlacakan (traceability)
 
-| Kebutuhan SRS | Kode | Unit test |
+| Kebutuhan | Kode | Unit test |
 |---|---|---|
-| FR-03 Ajukan beasiswa | `PengajuanService::ajukan()` | `PengajuanServiceTest` |
-| FR-07 Lihat status | `PengajuanService::lihatStatus()` | `LihatStatusTest` |
-| FR-05 Verifikasi berkas | `PengajuanService::verifikasi()` | `VerifikasiPengajuanTest` |
+| FR-01 Login | `AuthService` | `AuthServiceTest` |
+| FR-03 Formulir | `PengajuanService::simpanDraft()`, `kirim()`, `DataFormulir` | `PengajuanServiceTest`, `DataFormulirTest` |
+| FR-04 Unggah berkas | `BerkasService` | `BerkasServiceTest` |
+| FR-05 Verifikasi | `PengajuanService::verifikasi()` | `VerifikasiPengajuanTest` |
+| FR-07 Status | `PengajuanService::lihatStatus()`, `daftar()` | `LihatStatusTest`, `DaftarPengajuanTest` |
