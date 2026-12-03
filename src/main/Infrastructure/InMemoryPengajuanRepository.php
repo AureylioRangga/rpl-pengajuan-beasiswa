@@ -22,6 +22,10 @@ final class InMemoryPengajuanRepository implements PengajuanRepository
         return $this->data[$id] ?? null;
     }
 
+    public function hapus(string $id): void
+    {
+        unset($this->data[$id]);
+    }
 
     public function semua(): array
     {
