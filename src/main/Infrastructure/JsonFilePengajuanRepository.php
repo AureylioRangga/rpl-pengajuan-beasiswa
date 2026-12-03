@@ -39,6 +39,11 @@ final class JsonFilePengajuanRepository implements PengajuanRepository
         return $baris === null ? null : $this->ubah($baris);
     }
 
+    public function semua(): array
+    {
+        return array_values(array_map(fn (array $r) => $this->ubah($r), $this->baca()));
+    }
+
     public function cariByMahasiswaDanBeasiswa(string $nim, string $idBeasiswa): ?Pengajuan
     {
         foreach ($this->baca() as $r) {

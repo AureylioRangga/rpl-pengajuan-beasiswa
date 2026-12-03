@@ -22,6 +22,12 @@ final class InMemoryPengajuanRepository implements PengajuanRepository
         return $this->data[$id] ?? null;
     }
 
+
+    public function semua(): array
+    {
+        return array_values($this->data);
+    }
+
     public function cariByMahasiswaDanBeasiswa(string $nim, string $idBeasiswa): ?Pengajuan
     {
         foreach ($this->data as $p) {

@@ -9,6 +9,7 @@ use App\Domain\Mahasiswa;
 use App\Domain\Pengajuan;
 use App\Domain\PengajuanRepository;
 use App\Domain\PengajuanTidakDitemukanException;
+use App\Domain\StatusPengajuan;
 use DateTimeImmutable;
 use DomainException;
 
@@ -53,6 +54,16 @@ final class PengajuanService
         $this->repo->simpan($pengajuan);
 
         return $pengajuan;
+    }
+
+        /** @return Pengajuan[] */
+    public function daftar(?StatusPengajuan $status = null): array
+    {
+        $semua = $this->repo->semua();
+        if ($status === null) {
+            return $semua;
+        }
+        return array_values(array_filter($semua, fn (Pengajuan $p) => $p->status === $status));
     }
 
     private function cari(string $id): Pengajuan
