@@ -9,6 +9,7 @@ Implementasi modul Pengajuan Beasiswa (RPL Pertemuan 14) berdasarkan desain pada
 | FR-03 | Ajukan beasiswa | `POST /api/v1/pengajuan` |
 | FR-07 | Lihat status pengajuan | `GET /api/v1/pengajuan/{id}` |
 | FR-05 | Verifikasi pengajuan | `PUT /api/v1/pengajuan/{id}/verifikasi` |
+| FR-07 | Riwayat pengajuan (filter status) | `GET /api/v1/pengajuan?status=...` |
 
 ## Menjalankan
 
