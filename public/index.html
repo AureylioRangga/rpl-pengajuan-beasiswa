@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beasiswa Prima</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div id="login" class="wrap hero hidden">
+  <section>
+    <div class="eyebrow">Layanan Akademik · Polinema</div>
+    <h1>Beasiswa untuk langkah besar berikutnya.</h1>
+    <p class="mu">Isi formulir, unggah berkas, dan pantau status pengajuanmu dalam satu tempat.</p>
+    <ol class="alur">
+      <li><b>1</b>Isi formulir</li>
+      <li><b>2</b>Unggah berkas</li>
+      <li><b>3</b>Periksa dan kirim</li>
+    </ol>
+  </section>
+  <form id="fLogin" class="card">
+    <h2>Selamat datang</h2>
+    <p class="mu small">Masuk ke akun Anda</p>
+    <label for="nim">NIM / ID pengguna</label>
+    <input id="nim" class="inp" autocomplete="username" required>
+    <label for="sandi">Kata sandi</label>
+    <input id="sandi" class="inp" type="password" autocomplete="current-password" required>
+    <div class="err" id="errLogin" role="alert"></div>
+    <button class="btn gold full" type="submit">Masuk</button>
+    <button class="btn full" type="button" id="btnDaftar">Daftar akun baru</button>
+    <p class="mu small">Akun demo (klik untuk mengisi)</p>
+    <div class="chips">
+      <button type="button" class="btn small" data-nim="244107060163" data-sandi="mahasiswa123">Mahasiswa (IPK 3.65)</button>
+      <button type="button" class="btn small" data-nim="244107060999" data-sandi="mahasiswa123">Mahasiswa (IPK 2.50)</button>
+      <button type="button" class="btn small" data-nim="verifikator01" data-sandi="verifikator123">Verifikator</button>
+    </div>
+  </form>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header class="top">
+    <div class="brand">Beasiswa Prima</div>
+    <div class="who">
+      <div><strong id="uNama"></strong><div class="small mu" id="uPeran"></div></div>
+      <button class="btn hidden" type="button" id="btnProfil">Ubah profil</button>
+      <button class="btn" id="btnKeluar">Keluar</button>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <div class="stats" id="stats"></div>
+    <section id="secBs">
+      <div class="sec"><h2>Program beasiswa</h2><span class="mu small">Pilih program untuk mulai mengisi formulir</span></div>
+      <div class="grid" id="gridBs"></div>
+    </section>
+    <section class="card">
+      <div class="sec">
+        <h2 id="jRiwayat">Riwayat pengajuan</h2>
+        <select id="flt" class="inp auto" aria-label="Saring status"></select>
+      </div>
+      <div id="riwayat"></div>
+    </section>
+  </main>
+
+  <main id="wizard" class="hidden">
+    <button type="button" class="btn small" id="btnKembali">← Kembali ke beranda</button>
+    <h2 class="judul" id="wJudul"></h2>
+    <ol class="langkah" id="langkah">
+      <li>Isi formulir</li><li>Unggah berkas</li><li>Periksa dan kirim</li>
+    </ol>
+
+    <form id="fForm" class="card">
+      <div class="dua">
+        <div><label for="fNama">Nama lengkap</label><input class="inp" id="fNama" minlength="3" maxlength="60" required></div>
+        <div><label for="fNim">NIM (sesuai akun)</label><input class="inp" id="fNim" disabled></div>
+        <div><label for="fIpk">IPK terakhir</label><input class="inp" id="fIpk" type="number" min="0" max="4" step="0.01" required></div>
+        <div><label for="email">Email</label><input class="inp" id="email" name="email" type="email" placeholder="nama@email.com" required></div>
+        <div><label for="no_hp">Nomor HP</label><input class="inp" id="no_hp" name="no_hp" inputmode="tel" placeholder="081234567890" required></div>
+        <div><label for="semester">Semester</label><input class="inp" id="semester" name="semester" type="number" min="1" max="8" required></div>
+        <div><label for="tanggungan">Jumlah tanggungan keluarga</label><input class="inp" id="tanggungan" name="tanggungan" type="number" min="0" max="20" required></div>
+        <div class="lebar"><label for="penghasilan_ortu">Penghasilan orang tua per bulan (Rp)</label><input class="inp" id="penghasilan_ortu" name="penghasilan_ortu" type="number" min="0" step="1" placeholder="3000000" required></div>
+        <div class="lebar">
+          <label for="alasan">Alasan mengajukan beasiswa</label>
+          <textarea class="inp" id="alasan" name="alasan" rows="5" minlength="30" maxlength="1000" required></textarea>
+          <div class="small mu" id="hitung"></div>
+        </div>
+      </div>
+      <div class="err" id="errForm" role="alert"></div>
+      <div class="aksi"><span></span><button class="btn gold" type="submit">Simpan dan lanjut</button></div>
+    </form>
+
+    <section class="card hidden" id="pBerkas">
+      <p class="mu small">Format PDF, JPG, atau PNG. Ukuran maksimal 2 MB per berkas.</p>
+      <div id="daftarBerkas"></div>
+      <div class="err" id="errBerkas" role="alert"></div>
+      <div class="aksi">
+        <button type="button" class="btn" data-ke="1">Ubah formulir</button>
+        <button type="button" class="btn gold" id="btnPeriksa">Lanjut periksa</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="pPeriksa">
+      <div id="ringkasan"></div>
+      <label class="cek"><input type="checkbox" id="setuju"> Saya menyatakan data dan berkas ini benar.</label>
+      <div class="err" id="errKirim" role="alert"></div>
+      <div class="aksi">
+        <button type="button" class="btn" data-ke="2">Kembali ke berkas</button>
+        <button type="button" class="btn gold" id="btnKirim" disabled>Kirim pengajuan</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="akun">
+  <form id="fAkun">
+    <div class="sec"><h2 id="aJudul"></h2><button type="button" class="btn small" id="aTutup">Tutup</button></div>
+    <label for="aNim">NIM</label><input class="inp" id="aNim" inputmode="numeric" required>
+    <label for="aNama">Nama lengkap</label><input class="inp" id="aNama" minlength="3" maxlength="60" required>
+    <label for="aIpk">IPK terakhir</label><input class="inp" id="aIpk" type="number" min="0" max="4" step="0.01" required>
+    <div id="aKotakSandi"><label for="aSandi">Kata sandi (minimal 8 karakter)</label><input class="inp" id="aSandi" type="password" autocomplete="new-password" minlength="8"></div>
+    <div class="err" id="errAkun" role="alert"></div>
+    <button class="btn gold full" type="submit" id="aSimpan"></button>
+  </form>
+</dialog>
+
+<dialog id="detail">
+  <div class="sec"><h2 id="dJudul"></h2><button type="button" class="btn small" id="dTutup">Tutup</button></div>
+  <div id="dIsi"></div>
+</dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>
