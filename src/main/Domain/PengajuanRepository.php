@@ -11,4 +11,9 @@ interface PengajuanRepository
     public function cariById(string $id): ?Pengajuan;
 
     public function cariByMahasiswaDanBeasiswa(string $nim, string $idBeasiswa): ?Pengajuan;
+
+    public function hapus(string $id): void;
+
+    /** @return Pengajuan[] */
+    public function semua(): array;
 }

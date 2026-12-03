@@ -19,7 +19,9 @@ final class Beasiswa
 
     public function periodeAktif(DateTimeImmutable $sekarang): bool
     {
-        return $sekarang >= $this->tglBuka && $sekarang <= $this->tglTutup;
+        // Dibandingkan per tanggal agar hari penutupan tetap terbuka sampai tengah malam.
+        $hari = $sekarang->format('Y-m-d');
+        return $hari >= $this->tglBuka->format('Y-m-d') && $hari <= $this->tglTutup->format('Y-m-d');
     }
 
     public function cekKelayakan(float $ipk): bool
