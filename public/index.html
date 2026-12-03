@@ -118,9 +118,16 @@
       <div id="hasil"></div>
       <p class="kosong" id="hasilKosong">Belum ada permintaan. Coba salah satu panel di atas.</p>
     </section>
-    <section class="card">
-      <h2>Pengajuan pada sesi ini</h2>
-      <div id="riwayat"><p class="kosong">Belum ada pengajuan berhasil.</p></div>
+        <section class="card">
+      <h2>Riwayat pengajuan</h2>
+      <label for="filter">Filter status</label>
+      <select id="filter">
+        <option value="">Semua</option>
+        <option value="DIAJUKAN">DIAJUKAN</option>
+        <option value="TERVERIFIKASI">TERVERIFIKASI</option>
+        <option value="DITOLAK">DITOLAK</option>
+      </select>
+      <div id="riwayat" style="margin-top:12px"><p class="kosong">Memuat...</p></div>
     </section>
   </div>
 </main>
@@ -199,14 +206,46 @@ function gambarRiwayat() {
 }
 
 function catat(hasil, isiForm) {
-  if (hasil && hasil.res.ok && hasil.data.id) {
-    riwayat.set(hasil.data.id, hasil.data);
-    gambarRiwayat();
-    if (isiForm) {
+  if (hasil && hasil.res && hasil.res.ok) {
+    if (isiForm && hasil.data.id) {
       $('idStatus').value = hasil.data.id;
       $('idVerif').value = hasil.data.id;
     }
+    muatRiwayat();
   }
+}
+
+async function muatRiwayat() {
+  const f = $('filter').value;
+  const hasil = await panggil('GET', '/api/v1/pengajuan' + (f ? '?status=' + f : ''));
+  const box = $('riwayat');
+  box.textContent = '';
+  const pesan = (teks) => {
+    const p = document.createElement('p');
+    p.className = 'kosong';
+    p.textContent = teks;
+    box.appendChild(p);
+  };
+  if (!hasil || !hasil.res || !hasil.res.ok) {
+    pesan('Riwayat gagal dimuat.');
+    return;
+  }
+  if (hasil.data.data.length === 0) {
+    pesan('Belum ada pengajuan.');
+    return;
+  }
+  hasil.data.data.slice().reverse().forEach((d) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const kiri = document.createElement('div');
+    const atas = document.createElement('span');
+    atas.textContent = d.nim + ' · ' + d.id_beasiswa;
+    const kecil = document.createElement('small');
+    kecil.textContent = d.id + (d.catatan ? ' · ' + d.catatan : '');
+    kiri.append(atas, kecil);
+    row.append(kiri, buatBadge(d.status));
+    box.appendChild(row);
+  });
 }
 
 $('hasilVerif').addEventListener('change', () => {
@@ -243,6 +282,10 @@ $('formVerif').addEventListener('submit', async (e) => {
   tampilHasil(hasil);
   catat(hasil, false);
 });
+
+$('filter').addEventListener('change', muatRiwayat);
+muatRiwayat();
+
 </script>
 </body>
 </html>
