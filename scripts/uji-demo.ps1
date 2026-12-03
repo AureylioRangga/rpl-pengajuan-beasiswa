@@ -19,15 +19,6 @@ function Panggil($metode, $url, $body = $null) {
     return @{ Kode = $kode; Data = $json }
 }
 
-$r = Panggil "GET" "/api/v1/pengajuan"
-Cek "Riwayat semua (200)" ($r.Kode -eq 200 -and $r.Data.jumlah -ge 2)
-
-$r = Panggil "GET" "/api/v1/pengajuan?status=DITOLAK"
-Cek "Riwayat filter DITOLAK (200, 1 data)" ($r.Kode -eq 200 -and $r.Data.jumlah -eq 1)
-
-$r = Panggil "GET" "/api/v1/pengajuan?status=ASAL"
-Cek "Filter status tidak valid (400)" ($r.Kode -eq 400)
-
 function Cek($nama, $kondisi) {
     if ($kondisi) {
         Write-Host "LULUS  $nama" -ForegroundColor Green
@@ -85,6 +76,15 @@ Cek "Setujui pengajuan (200, TERVERIFIKASI)" ($r.Kode -eq 200 -and $r.Data.statu
 
 $r = Panggil "GET" "/api/v1/tidak-ada"
 Cek "Endpoint tidak dikenal (404)" ($r.Kode -eq 404)
+
+$r = Panggil "GET" "/api/v1/pengajuan"
+Cek "Riwayat semua (200)" ($r.Kode -eq 200 -and $r.Data.jumlah -ge 2)
+
+$r = Panggil "GET" "/api/v1/pengajuan?status=DITOLAK"
+Cek "Riwayat filter DITOLAK (200, 1 data)" ($r.Kode -eq 200 -and $r.Data.jumlah -eq 1)
+
+$r = Panggil "GET" "/api/v1/pengajuan?status=ASAL"
+Cek "Filter status tidak valid (400)" ($r.Kode -eq 400)
 
 Write-Host ""
 Write-Host "Hasil: $lulus lulus, $gagal gagal"
