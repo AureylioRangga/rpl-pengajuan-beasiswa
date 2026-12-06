@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Lint
+        run: composer lint
+
+      - name: Unit test
+        run: composer test
+
+      - name: Build package
+        run: |
+          mkdir -p build
+          zip -r build/rpl-pengajuan-beasiswa.zip src public docs composer.json composer.lock README.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: build/rpl-pengajuan-beasiswa.zip
